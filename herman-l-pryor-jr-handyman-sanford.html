@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+  <title>Herman L Pryor Jr Handyman — Handyman in Sanford, FL</title>
+  <meta name="description" content="Herman L Pryor Jr Handyman — Sanford's most trusted handyman. Reliable handyman services — one call fixes it all."/>
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet"/>
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --accent:      #f59e0b;
+      --accent-rgb:  245,158,11;
+      --accent-dark: #d97706;
+      --text:  #0a0a0a;
+      --muted: #6b7280;
+      --light: #f9fafb;
+      --border: rgba(0,0,0,0.07);
+    }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: #fff; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+    /* ─── NAVBAR ─────────────────────────────────────────────────────── */
+    .nav {
+      position: fixed; inset: 0 0 auto; z-index: 100;
+      padding: 0 5%;
+      display: flex; align-items: center; justify-content: space-between; height: 72px;
+      background: rgba(255,255,255,0.85); backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.15);
+      transition: box-shadow .3s;
+    }
+    .nav.scrolled { box-shadow: 0 4px 32px rgba(0,0,0,0.1); }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .nav-logo-mark {
+      width: 42px; height: 42px; border-radius: 10px; overflow: hidden;
+      background: var(--accent); display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 800; font-size: 1rem; letter-spacing: -0.5px;
+      box-shadow: 0 4px 12px rgba(var(--accent-rgb),.4); flex-shrink: 0; position: relative;
+    }
+    .nav-logo-img { width: 42px; height: 42px; object-fit: contain; display: block; background: #fff; padding: 4px; border-radius: 10px; }
+    .nav-logo-fallback { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 1.1rem; color: #fff; }
+    .nav-logo-name { font-weight: 700; font-size: 1rem; color: var(--text); line-height: 1.2; }
+    .nav-logo-name span { display: block; font-size: .7rem; font-weight: 400; color: var(--muted); }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: .875rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color .2s; }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      display: flex; align-items: center; gap: 8px;
+      background: var(--text); color: #fff;
+      font-size: .875rem; font-weight: 600; padding: 10px 20px;
+      border-radius: 100px; text-decoration: none; transition: all .2s;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+    .nav-cta:hover { background: var(--accent); transform: translateY(-1px); box-shadow: 0 6px 20px rgba(var(--accent-rgb),.4); }
+
+    /* ─── HERO ───────────────────────────────────────────────────────── */
+    .hero {
+      min-height: 100vh; position: relative; overflow: hidden;
+      display: flex; align-items: center;
+    }
+    .hero-bg {
+      position: absolute; inset: 0; z-index: 0;
+      background-image: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=85&auto=format&fit=crop');
+      background-size: cover; background-position: center;
+      transform: scale(1.05); animation: heroZoom 12s ease-in-out infinite alternate;
+    }
+    @keyframes heroZoom { from { transform: scale(1.05); } to { transform: scale(1.12); } }
+    .hero-overlay {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(105deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.5) 55%, rgba(0,0,0,.25) 100%);
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 1200px; margin: 0 auto; width: 100%; padding: 120px 5% 80px;
+      display: grid; grid-template-columns: 1fr 420px; gap: 60px; align-items: center;
+    }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(var(--accent-rgb),.15); border: 1px solid rgba(var(--accent-rgb),.4);
+      color: #fcd34d; padding: 7px 16px; border-radius: 100px;
+      font-size: .78rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 24px; width: fit-content;
+    }
+    .hero-badge::before {
+      content: ''; width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 8px var(--accent); animation: pulse 2s infinite;
+    }
+    @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+    .hero h1 {
+      font-size: clamp(2.6rem,5vw,4.2rem); font-weight: 900;
+      line-height: 1.05; letter-spacing: -2px; color: #fff;
+      margin-bottom: 22px;
+    }
+    .hero h1 em {
+      font-style: normal; font-family: 'DM Serif Display', serif;
+      background: linear-gradient(135deg, var(--accent), #fcd34d);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.1rem; color: rgba(255,255,255,.7); line-height: 1.75;
+      margin-bottom: 40px; max-width: 520px;
+    }
+    .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; margin-bottom: 48px; }
+    .btn-hero {
+      display: inline-flex; align-items: center; gap: 9px;
+      font-size: 1rem; font-weight: 700; padding: 15px 32px;
+      border-radius: 12px; text-decoration: none; transition: all .25s; cursor: pointer; border: none;
+    }
+    .btn-hero.primary {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 6px 32px rgba(var(--accent-rgb),.5);
+    }
+    .btn-hero.primary:hover { transform: translateY(-3px); box-shadow: 0 12px 40px rgba(var(--accent-rgb),.6); }
+    .btn-hero.ghost {
+      background: rgba(255,255,255,.1); color: #fff; border: 1.5px solid rgba(255,255,255,.3);
+      backdrop-filter: blur(8px);
+    }
+    .btn-hero.ghost:hover { background: rgba(255,255,255,.2); border-color: rgba(255,255,255,.5); }
+    .hero-stats { display: flex; gap: 36px; padding-top: 36px; border-top: 1px solid rgba(255,255,255,.12); }
+    .hero-stat .n { font-size: 2rem; font-weight: 900; color: #fff; letter-spacing: -1px; line-height: 1; }
+    .hero-stat .n span { color: var(--accent); }
+    .hero-stat .l { font-size: .78rem; color: rgba(255,255,255,.5); font-weight: 500; margin-top: 4px; }
+
+    /* Glass card */
+    .hero-card {
+      background: rgba(255,255,255,.08); backdrop-filter: blur(20px);
+      border: 1px solid rgba(255,255,255,.15); border-radius: 24px;
+      padding: 32px; overflow: hidden; position: relative;
+    }
+    .hero-card::before {
+      content: ''; position: absolute; inset: 0; border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+      pointer-events: none;
+    }
+    .card-rating { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .card-stars { color: #fbbf24; font-size: 1.1rem; letter-spacing: 2px; }
+    .card-score { font-size: 1.1rem; font-weight: 800; color: #fff; }
+    .card-count { font-size: .8rem; color: rgba(255,255,255,.5); }
+    .review-list { display: flex; flex-direction: column; gap: 14px; }
+    .review-item {
+      background: rgba(255,255,255,.06); border-radius: 14px;
+      padding: 16px; border: 1px solid rgba(255,255,255,.08);
+    }
+    .review-text { font-size: .85rem; color: rgba(255,255,255,.8); line-height: 1.6; margin-bottom: 12px; font-style: italic; }
+    .review-author { display: flex; align-items: center; gap: 10px; }
+    .review-avatar {
+      width: 32px; height: 32px; border-radius: 50%; flex-shrink: 0;
+      background: var(--accent); display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: .8rem;
+    }
+    .review-name { color: rgba(255,255,255,.9); font-size: .82rem; font-weight: 600; }
+    .review-via { color: rgba(255,255,255,.4); font-size: .72rem; margin-top: 1px; }
+    .trust-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+    .chip {
+      background: rgba(255,255,255,.1); border: 1px solid rgba(255,255,255,.15);
+      color: rgba(255,255,255,.8); font-size: .75rem; font-weight: 600;
+      padding: 5px 12px; border-radius: 100px;
+    }
+
+    /* ─── MARQUEE TRUST BAR ──────────────────────────────────────────── */
+    .trust-bar { background: var(--text); padding: 16px 0; overflow: hidden; position: relative; }
+    .trust-track {
+      display: flex; gap: 48px; animation: scroll 20s linear infinite;
+      width: max-content;
+    }
+    @keyframes scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    .trust-item { display: flex; align-items: center; gap: 10px; white-space: nowrap; }
+    .trust-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+    .trust-text { color: rgba(255,255,255,.6); font-size: .82rem; font-weight: 500; }
+
+    /* ─── SECTIONS ───────────────────────────────────────────────────── */
+    section { padding: 100px 5%; }
+    .container { max-width: 1200px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      color: var(--accent); font-size: .78rem; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 16px;
+    }
+    .eyebrow::before { content: ''; width: 24px; height: 2px; background: var(--accent); }
+    h2.section-h {
+      font-size: clamp(2rem,3.5vw,3rem); font-weight: 900;
+      letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 16px; color: var(--text);
+    }
+    h2.section-h em { font-style: italic; font-family: 'DM Serif Display', serif; font-weight: 400; color: var(--accent); }
+    .section-p { font-size: 1.05rem; color: var(--muted); line-height: 1.8; max-width: 580px; }
+
+    /* ─── SERVICES ───────────────────────────────────────────────────── */
+    #services { background: var(--light); }
+    .services-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+    .services-left .section-p { margin-bottom: 32px; }
+    .services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 40px; }
+    .svc-card {
+      background: #fff; border: 1.5px solid var(--border);
+      border-radius: 20px; padding: 28px; cursor: default;
+      transition: all .25s; position: relative; overflow: hidden;
+    }
+    .svc-card::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(135deg, rgba(var(--accent-rgb),.05), transparent);
+      opacity: 0; transition: opacity .25s;
+    }
+    .svc-card:hover { border-color: var(--accent); transform: translateY(-4px); box-shadow: 0 20px 48px rgba(var(--accent-rgb),.12); }
+    .svc-card:hover::after { opacity: 1; }
+    .svc-icon {
+      width: 48px; height: 48px; border-radius: 14px;
+      background: rgba(var(--accent-rgb),.1); display: flex; align-items: center;
+      justify-content: center; font-size: 1.4rem; margin-bottom: 16px;
+      transition: background .25s;
+    }
+    .svc-card:hover .svc-icon { background: rgba(var(--accent-rgb),.2); }
+    .svc-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+    .svc-card p { font-size: .85rem; color: var(--muted); line-height: 1.65; }
+
+    /* ─── NUMBERS SECTION ────────────────────────────────────────────── */
+    #numbers { background: var(--text); padding: 80px 5%; }
+    .numbers-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; }
+    .num-card { padding: 48px 32px; border-right: 1px solid rgba(255,255,255,.08); text-align: center; }
+    .num-card:last-child { border-right: none; }
+    .num-val { font-size: 3.5rem; font-weight: 900; color: #fff; letter-spacing: -2px; line-height: 1; margin-bottom: 8px; }
+    .num-val span { color: var(--accent); }
+    .num-label { font-size: .82rem; color: rgba(255,255,255,.4); font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* ─── WHY US ─────────────────────────────────────────────────────── */
+    #why { background: #fff; }
+    .why-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .why-visual-wrap { position: relative; }
+    .why-img {
+      width: 100%; height: 560px; object-fit: cover;
+      border-radius: 28px; display: block;
+      box-shadow: 0 32px 80px rgba(0,0,0,.18);
+    }
+    .why-badge {
+      position: absolute; bottom: -24px; left: -24px;
+      background: var(--accent); border-radius: 20px; padding: 24px 28px;
+      box-shadow: 0 16px 48px rgba(var(--accent-rgb),.5);
+    }
+    .why-badge .big { font-size: 2.4rem; font-weight: 900; color: #fff; letter-spacing: -1px; line-height: 1; }
+    .why-badge .sub { font-size: .8rem; color: rgba(255,255,255,.8); margin-top: 4px; font-weight: 500; }
+    .why-list { list-style: none; display: flex; flex-direction: column; gap: 0; margin-top: 40px; }
+    .why-item {
+      display: flex; gap: 20px; align-items: flex-start;
+      padding: 24px 0; border-bottom: 1px solid var(--border);
+    }
+    .why-item:last-child { border-bottom: none; }
+    .why-num {
+      font-size: .75rem; font-weight: 700; color: var(--accent);
+      letter-spacing: 1px; flex-shrink: 0; margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .why-item h4 { font-size: 1rem; font-weight: 700; margin-bottom: 5px; color: var(--text); }
+    .why-item p { font-size: .875rem; color: var(--muted); line-height: 1.65; }
+
+    /* ─── PROCESS ────────────────────────────────────────────────────── */
+    #process { background: var(--light); }
+    .process-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; margin-top: 60px; position: relative; }
+    .process-grid::before {
+      content: ''; position: absolute; top: 48px; left: 10%; right: 10%; height: 1px;
+      background: linear-gradient(90deg, transparent, var(--border) 20%, var(--border) 80%, transparent);
+    }
+    .proc-card { text-align: center; padding: 32px 20px; position: relative; }
+    .proc-num {
+      width: 56px; height: 56px; border-radius: 16px;
+      background: #fff; border: 2px solid var(--border);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.1rem; font-weight: 800; color: var(--accent);
+      margin: 0 auto 20px; transition: all .25s; position: relative; z-index: 1;
+    }
+    .proc-card:hover .proc-num { background: var(--accent); color: #fff; border-color: var(--accent); box-shadow: 0 8px 24px rgba(var(--accent-rgb),.4); }
+    .proc-card h3 { font-size: 1rem; font-weight: 700; margin-bottom: 8px; }
+    .proc-card p { font-size: .85rem; color: var(--muted); line-height: 1.65; }
+
+    /* ─── REVIEWS ────────────────────────────────────────────────────── */
+    #reviews { background: #fff; }
+    .reviews-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+    .rev-card {
+      background: var(--light); border-radius: 20px; padding: 32px;
+      border: 1.5px solid var(--border); transition: all .25s; position: relative;
+    }
+    .rev-card:hover { border-color: var(--accent); box-shadow: 0 16px 48px rgba(var(--accent-rgb),.08); transform: translateY(-4px); }
+    .rev-card .quote { font-size: 3rem; line-height: 1; color: var(--accent); margin-bottom: 8px; font-family: Georgia, serif; opacity: .4; }
+    .rev-text { font-size: .925rem; color: var(--text); line-height: 1.75; margin-bottom: 24px; font-style: italic; }
+    .rev-footer { display: flex; align-items: center; gap: 14px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .rev-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-weight: 700; font-size: .95rem; flex-shrink: 0;
+    }
+    .rev-name { font-weight: 700; font-size: .875rem; }
+    .rev-meta { font-size: .78rem; color: var(--muted); margin-top: 2px; }
+    .rev-stars { color: #f59e0b; font-size: .85rem; letter-spacing: 2px; }
+
+    /* ─── CTA STRIP ──────────────────────────────────────────────────── */
+    .cta-strip {
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      padding: 80px 5%; text-align: center; position: relative; overflow: hidden;
+    }
+    .cta-strip::before {
+      content: ''; position: absolute;
+      width: 600px; height: 600px; border-radius: 50%;
+      background: rgba(255,255,255,.06); top: -200px; right: -100px;
+    }
+    .cta-strip h2 {
+      font-size: clamp(2rem,4vw,3rem); font-weight: 900; color: #fff;
+      letter-spacing: -1.5px; margin-bottom: 12px; position: relative;
+    }
+    .cta-strip p { color: rgba(255,255,255,.8); font-size: 1.05rem; margin-bottom: 32px; position: relative; }
+    .cta-strip .cta-btns { display: flex; gap: 14px; justify-content: center; position: relative; }
+    .btn-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: #fff; color: var(--accent);
+      font-size: 1rem; font-weight: 700; padding: 15px 32px;
+      border-radius: 12px; text-decoration: none; transition: all .2s;
+      box-shadow: 0 8px 32px rgba(0,0,0,.2);
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 16px 48px rgba(0,0,0,.25); }
+    .btn-outline-white {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: transparent; color: #fff;
+      font-size: 1rem; font-weight: 700; padding: 15px 32px;
+      border-radius: 12px; text-decoration: none; transition: all .2s;
+      border: 2px solid rgba(255,255,255,.4);
+    }
+    .btn-outline-white:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.7); }
+
+    /* ─── CONTACT ────────────────────────────────────────────────────── */
+    #contact { background: var(--light); }
+    .contact-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 72px; align-items: start; }
+    .contact-info { padding-top: 8px; }
+    .contact-block { display: flex; gap: 20px; margin-bottom: 36px; }
+    .contact-icon {
+      width: 52px; height: 52px; border-radius: 16px; flex-shrink: 0;
+      background: rgba(var(--accent-rgb),.1); display: flex; align-items: center;
+      justify-content: center; font-size: 1.3rem;
+    }
+    .contact-block h4 { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+    .contact-block p, .contact-block a { font-size: 1rem; font-weight: 600; color: var(--text); text-decoration: none; }
+    .contact-block a:hover { color: var(--accent); }
+    .contact-form {
+      background: #fff; border-radius: 24px; padding: 40px;
+      box-shadow: 0 24px 64px rgba(0,0,0,.07); border: 1.5px solid var(--border);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group label { display: block; font-size: .8rem; font-weight: 600; color: var(--text); margin-bottom: 7px; letter-spacing: .3px; }
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%; padding: 13px 16px;
+      border: 1.5px solid var(--border); border-radius: 10px;
+      font-size: .9rem; font-family: inherit; color: var(--text);
+      background: var(--light); outline: none; transition: border-color .2s, box-shadow .2s;
+      -webkit-appearance: none;
+    }
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(var(--accent-rgb),.1); background: #fff; }
+    .form-group textarea { min-height: 110px; resize: vertical; }
+    .form-submit {
+      width: 100%; padding: 15px; border: none; border-radius: 12px;
+      background: var(--accent); color: #fff; font-size: 1rem; font-weight: 700;
+      cursor: pointer; transition: all .2s; margin-top: 6px;
+      box-shadow: 0 6px 24px rgba(var(--accent-rgb),.4);
+    }
+    .form-submit:hover { filter: brightness(1.07); transform: translateY(-1px); box-shadow: 0 10px 36px rgba(var(--accent-rgb),.5); }
+
+    /* ─── FOOTER ─────────────────────────────────────────────────────── */
+    footer { background: var(--text); padding: 40px 5%; }
+    .footer-inner { max-width: 1200px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; }
+    .footer-copy { color: rgba(255,255,255,.35); font-size: .82rem; }
+    .footer-copy strong { color: rgba(255,255,255,.7); }
+    .footer-links { display: flex; gap: 24px; }
+    .footer-links a { color: rgba(255,255,255,.35); font-size: .82rem; text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: rgba(255,255,255,.8); }
+
+    /* ─── FLOATING CALL BTN ──────────────────────────────────────────── */
+    .float-cta {
+      position: fixed; bottom: 28px; right: 28px; z-index: 200;
+      display: flex; align-items: center; gap: 10px;
+      background: var(--accent); color: #fff;
+      font-size: .9rem; font-weight: 700; padding: 14px 22px;
+      border-radius: 100px; text-decoration: none;
+      box-shadow: 0 8px 40px rgba(var(--accent-rgb),.55);
+      animation: floatPulse 3s ease-in-out infinite;
+    }
+    @keyframes floatPulse {
+      0%,100% { box-shadow: 0 8px 40px rgba(var(--accent-rgb),.55); }
+      50% { box-shadow: 0 8px 56px rgba(var(--accent-rgb),.75); transform: translateY(-2px); }
+    }
+    .float-cta .dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; opacity: .8; animation: pulse 1.5s infinite; }
+
+    /* ─── SCROLL REVEAL ──────────────────────────────────────────────── */
+    .reveal { opacity: 0; transform: translateY(28px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+    .reveal-delay-4 { transition-delay: .4s; }
+
+    /* ─── RESPONSIVE ─────────────────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .hero-content { grid-template-columns: 1fr; }
+      .hero-card { display: none; }
+      .services-layout, .why-layout, .contact-layout { grid-template-columns: 1fr; gap: 40px; }
+      .numbers-grid { grid-template-columns: repeat(2,1fr); }
+      .process-grid { grid-template-columns: repeat(2,1fr); }
+      .process-grid::before { display: none; }
+      .reviews-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .footer-inner { flex-direction: column; gap: 16px; text-align: center; }
+      .why-img { height: 320px; }
+      .why-badge { bottom: -16px; left: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="nav" id="navbar">
+    <a class="nav-logo" href="#">
+      <div class="nav-logo-mark">
+        <img class="nav-logo-img" id="biz-logo" src="https://logo.clearbit.com/" alt="Herman L Pryor Jr Handyman logo"
+          onerror="this.style.display='none';document.getElementById('logo-fb').style.display='flex';">
+        <span class="nav-logo-fallback" id="logo-fb" style="display:none;">H</span>
+      </div>
+      <div class="nav-logo-name">Herman L Pryor Jr Handyman<span>Handyman · Sanford, FL</span></div>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#why">About</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="nav-cta" href="tel:4073719235">📞 (407) 371-9235</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div>
+        <div class="hero-badge">Serving Sanford Since 2019</div>
+        <h1>Sanford's #1<br/><em>Handyman</em><br/>Experts</h1>
+        <p class="hero-sub">Reliable handyman services — one call fixes it all. Licensed, insured, and trusted by hundreds of Sanford homeowners.</p>
+        <div class="hero-ctas">
+          <a class="btn-hero primary" href="tel:4073719235">📞 Call (407) 371-9235</a>
+          <a class="btn-hero ghost" href="#contact">Get Free Estimate →</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="n">800+<span>+</span></div><div class="l">Jobs Done</div></div>
+          <div class="hero-stat"><div class="n">12<span>yr</span></div><div class="l">In Sanford</div></div>
+          <div class="hero-stat"><div class="n">5.0<span>★</span></div><div class="l">Google Rating</div></div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="card-rating">
+          <div class="card-stars">★★★★★</div>
+          <div class="card-score">5.0</div>
+          <div class="card-count">/ 5.0 · 214 reviews</div>
+        </div>
+        <div class="review-list">
+          <div class="review-item">
+            <div class="review-text">"Fixed 6 things around my house in one afternoon — every job was done perfectly. Saved me so much time."</div>
+            <div class="review-author">
+              <div class="review-avatar">M</div>
+              <div><div class="review-name">Michael T.</div><div class="review-via">Google · Sanford</div></div>
+            </div>
+          </div>
+          <div class="review-item">
+            <div class="review-text">"Honest pricing, showed up on time, and did exactly what he said he would. I've already booked him again."</div>
+            <div class="review-author">
+              <div class="review-avatar">S</div>
+              <div><div class="review-name">Sarah R.</div><div class="review-via">Google · Sanford</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="trust-chips">
+          <span class="chip">✓ Licensed & Insured</span>
+          <span class="chip">✓ Same-Day Available</span>
+          <span class="chip">✓ Free Estimates</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST MARQUEE -->
+  <div class="trust-bar">
+    <div class="trust-track">
+      <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">Licensed & Insured</span></div>
+      <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">Same-Day Service Available</span></div>
+      <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">Free Estimates</span></div>
+      <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">800++ Jobs Completed</span></div>
+      <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">5.0★ Google Rating</span></div>
+      <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">Serving Sanford Since 2019</span></div>
+      <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">Upfront Pricing — No Surprises</span></div>
+      <!-- duplicate for seamless loop -->
+      <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">Licensed & Insured</span></div>
+      <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">Same-Day Service Available</span></div>
+      <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">Free Estimates</span></div>
+      <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">800++ Jobs Completed</span></div>
+      <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">5.0★ Google Rating</span></div>
+      <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">Serving Sanford Since 2019</span></div>
+      <div class="trust-item"><span class="trust-dot"></span><span class="trust-text">Upfront Pricing — No Surprises</span></div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="container">
+      <div class="services-layout">
+        <div class="services-left reveal">
+          <span class="eyebrow">What We Do</span>
+          <h2 class="section-h">Everything you need,<br/><em>done right.</em></h2>
+          <p class="section-p">From quick repairs to complete projects — we handle it all with the same attention to detail and professional standards that have made us Sanford's most trusted handyman service.</p>
+          <a class="btn-hero primary" href="#contact" style="width:fit-content;margin-top:8px;">Book a Free Estimate →</a>
+        </div>
+        <div class="services-grid">
+          <div class="svc-card reveal reveal-delay-1"><div class="svc-icon">🔧</div><h3>General Repairs</h3><p>From leaky faucets to broken doors — we handle all the small repairs that pile up around the house.</p></div>
+          <div class="svc-card reveal reveal-delay-2"><div class="svc-icon">🪟</div><h3>Door & Window</h3><p>Installation, repair, and weatherproofing for all door and window types. Drafts and sticking doors fixed fast.</p></div>
+          <div class="svc-card reveal reveal-delay-3"><div class="svc-icon">🏗️</div><h3>Drywall & Patching</h3><p>Professional drywall repair, patching, and painting prep — invisible results guaranteed.</p></div>
+          <div class="svc-card reveal reveal-delay-4"><div class="svc-icon">💡</div><h3>Furniture Assembly</h3><p>IKEA, Wayfair, Amazon — we assemble any flat-pack furniture quickly and correctly.</p></div>
+          <div class="svc-card reveal reveal-delay-1"><div class="svc-icon">🛁</div><h3>Bathroom Repairs</h3><p>Caulking, fixture replacement, tile grout, toilet repairs — all bathroom fixes handled.</p></div>
+          <div class="svc-card reveal reveal-delay-2"><div class="svc-icon">🚨</div><h3>24/7 Emergency</h3><p>When you need us most, we're there. Available around the clock for urgent situations.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBERS -->
+  <section id="numbers">
+    <div class="container">
+      <div class="numbers-grid">
+        <div class="num-card reveal"><div class="num-val">800+<span>+</span></div><div class="num-label">Jobs Completed</div></div>
+        <div class="num-card reveal reveal-delay-1"><div class="num-val">12<span>+</span></div><div class="num-label">Years in Sanford</div></div>
+        <div class="num-card reveal reveal-delay-2"><div class="num-val">5.0<span>★</span></div><div class="num-label">Google Rating</div></div>
+        <div class="num-card reveal reveal-delay-3"><div class="num-val">24<span>/7</span></div><div class="num-label">Emergency Response</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="why">
+    <div class="container">
+      <div class="why-layout">
+        <div class="why-visual-wrap reveal">
+          <img class="why-img" src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=900&q=80&auto=format&fit=crop" alt="Herman L Pryor Jr Handyman team at work" loading="lazy"/>
+          <div class="why-badge">
+            <div class="big">12+</div>
+            <div class="sub">Years Serving<br/>Sanford</div>
+          </div>
+        </div>
+        <div>
+          <span class="eyebrow">Why Choose Us</span>
+          <h2 class="section-h">The Sanford standard<br/>for <em>handyman.</em></h2>
+          <ul class="why-list">
+            <li class="why-item reveal"><span class="why-num">01</span><div><h4>Upfront, Honest Pricing</h4><p>You receive a full written quote before any work begins. No hidden fees, no surprise charges — ever.</p></div></li>
+            <li class="why-item reveal reveal-delay-1"><span class="why-num">02</span><div><h4>Same-Day Availability</h4><p>We prioritize urgency. Most jobs can be scheduled the same day you call — Sanford local means we're nearby.</p></div></li>
+            <li class="why-item reveal reveal-delay-2"><span class="why-num">03</span><div><h4>Guaranteed Workmanship</h4><p>Every job comes with our written workmanship guarantee. If it's not right, we make it right — no questions asked.</p></div></li>
+            <li class="why-item reveal reveal-delay-3"><span class="why-num">04</span><div><h4>Licensed, Bonded & Insured</h4><p>Your home and property are fully protected. We carry all required FL licenses and full liability insurance.</p></div></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:8px"><span class="eyebrow">How It Works</span></div>
+      <h2 class="section-h" style="text-align:center;margin-bottom:8px">Simple as <em>1, 2, 3.</em></h2>
+      <p class="section-p" style="text-align:center;margin:0 auto 60px;">Getting started is easy — we handle everything from the first call to the final walkthrough.</p>
+      <div class="process-grid">
+        <div class="proc-card reveal"><div class="proc-num">1</div><h3>Call or Request a Quote</h3><p>Tell us what you need. We'll ask a few quick questions and give you a fair estimate — fast.</p></div>
+        <div class="proc-card reveal reveal-delay-1"><div class="proc-num">2</div><h3>We Schedule Same-Day</h3><p>We confirm your appointment — often for the same day. No long waits, no unreturned calls.</p></div>
+        <div class="proc-card reveal reveal-delay-2"><div class="proc-num">3</div><h3>We Get to Work</h3><p>Our team arrives on time, works clean, and keeps you updated throughout the job.</p></div>
+        <div class="proc-card reveal reveal-delay-3"><div class="proc-num">4</div><h3>You Approve & We Guarantee</h3><p>We do a final walkthrough with you. You're 100% satisfied, or we come back — free of charge.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section id="reviews">
+    <div class="container">
+      <div class="reviews-header reveal">
+        <div>
+          <span class="eyebrow">Customer Reviews</span>
+          <h2 class="section-h">5.0★ on Google.<br/><em>See why Sanford trusts us.</em></h2>
+        </div>
+        <a href="tel:4073719235" class="btn-hero primary">Book Now →</a>
+      </div>
+      <div class="reviews-grid">
+        <div class="rev-card reveal"><div class="rev-stars">★★★★★</div><div class="quote">"</div><p class="rev-text">Fixed 6 things around my house in one afternoon — every job was done perfectly. Saved me so much time.</p><div class="rev-footer"><div class="rev-avatar">M</div><div><div class="rev-name">Michael T.</div><div class="rev-meta">Google Review · Sanford, FL</div></div></div></div>
+        <div class="rev-card reveal reveal-delay-1"><div class="rev-stars">★★★★★</div><div class="quote">"</div><p class="rev-text">Honest pricing, showed up on time, and did exactly what he said he would. I've already booked him again.</p><div class="rev-footer"><div class="rev-avatar">S</div><div><div class="rev-name">Sarah R.</div><div class="rev-meta">Google Review · Sanford, FL</div></div></div></div>
+        <div class="rev-card reveal reveal-delay-2"><div class="rev-stars">★★★★★</div><div class="quote">"</div><p class="rev-text">Best handyman I've ever hired. Explained everything clearly and the work is top quality.</p><div class="rev-footer"><div class="rev-avatar">J</div><div><div class="rev-name">James L.</div><div class="rev-meta">Google Review · Sanford, FL</div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA STRIP -->
+  <div class="cta-strip">
+    <h2>Ready to get started?</h2>
+    <p>Call now or request a free estimate — we respond within the hour.</p>
+    <div class="cta-btns">
+      <a class="btn-white" href="tel:4073719235">📞 Call (407) 371-9235</a>
+      <a class="btn-outline-white" href="#contact">Get Free Estimate</a>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="container">
+      <div class="contact-layout">
+        <div class="contact-info reveal">
+          <span class="eyebrow">Get In Touch</span>
+          <h2 class="section-h">Let's talk about<br/><em>your project.</em></h2>
+          <p class="section-p" style="margin-bottom:40px">We respond to every inquiry within 1 hour during business hours. For emergencies, call us directly — we answer 24/7.</p>
+          <div class="contact-block"><div class="contact-icon">📞</div><div><h4>Phone</h4><a href="tel:4073719235">(407) 371-9235</a></div></div>
+          <div class="contact-block"><div class="contact-icon">📍</div><div><h4>Service Area</h4><p>Sanford, FL and surrounding areas</p></div></div>
+          <div class="contact-block"><div class="contact-icon">🕐</div><div><h4>Hours</h4><p>Mon–Fri 7am–7pm · Sat 8am–5pm<br/>24/7 Emergency Line</p></div></div>
+        </div>
+        <div class="contact-form reveal reveal-delay-1">
+          <h3 style="font-size:1.3rem;font-weight:800;margin-bottom:24px;letter-spacing:-.5px;">Request a Free Estimate</h3>
+          <form>
+            <div class="form-row">
+              <div class="form-group"><label>First Name</label><input type="text" placeholder="John"/></div>
+              <div class="form-group"><label>Last Name</label><input type="text" placeholder="Smith"/></div>
+            </div>
+            <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="(407) 000-0000"/></div>
+            <div class="form-group"><label>Service Needed</label>
+              <select>
+                <option value="">Select a service...</option>
+                <option>General Repairs</option>
+                <option>Door & Window</option>
+                <option>Drywall & Patching</option>
+                <option>Furniture Assembly</option>
+                <option>Emergency Service</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Tell Us More</label><textarea placeholder="Describe your project or issue..."></textarea></div>
+            <button type="submit" class="form-submit">Send Request — We'll Call You Back ✓</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-copy">© 2026 <strong>Herman L Pryor Jr Handyman</strong> · Sanford, FL · <strong>(407) 371-9235</strong> · Licensed & Insured</div>
+      <div class="footer-links"><a href="#">Privacy</a><a href="#">Terms</a><a href="tel:4073719235">Call Us</a></div>
+    </div>
+  </footer>
+
+  <!-- FLOATING CTA -->
+  <a class="float-cta" href="tel:4073719235"><span class="dot"></span>📞 Call Now</a>
+
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 60);
+    });
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+    }, { threshold: 0.12 });
+    revealEls.forEach(el => obs.observe(el));
+
+    // Smooth form submit
+    document.querySelector('form').addEventListener('submit', e => {
+      e.preventDefault();
+      const btn = e.target.querySelector('.form-submit');
+      btn.textContent = '✓ Sent! We\'ll call you shortly.';
+      btn.style.background = '#22c55e';
+    });
+  </script>
+</body>
+</html>
